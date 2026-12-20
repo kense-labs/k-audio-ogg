@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K OggS 媒体分页头与分段表(Lacing Table)解析器，校验 OggS 魔数、版本==0 与分页体边界不越界。",
+  "domain": "魔数、版本号(0/1)、分段数与负载截断共 24 组 Ogg 分页验证。",
+  "mutant": [
+    "    if 27 + nsegs + payload_bytes > data.len {",
+    "    if 27 + nsegs + payload_bytes > data.len + 32 {"
+  ]
+}
