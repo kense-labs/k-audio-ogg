@@ -1,6 +1,6 @@
 package {
     name = "audio_ogg"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1545 K 媒体分页 (图形与媒体 / 音频编解码)"
