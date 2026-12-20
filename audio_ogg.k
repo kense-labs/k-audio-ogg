@@ -1,7 +1,7 @@
 namespace audio_ogg;
 
 import std;
-import .internal.core;
+import .internal.audio_ogg_core;
 
 struct OggPage {
     ok:            bool = false,
@@ -20,7 +20,7 @@ fn ogg_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn build_ogg_fixture(ver: i64, segs: i64, seg_len: i64, trunc: bool) -> u8[>..] {
-    return core::build_ogg_page(ver, segs, seg_len, trunc);
+    return audio_ogg_core::build_ogg_page(ver, segs, seg_len, trunc);
 }
 
 fn read_page(data: const u8[:]) -> OggPage {

@@ -1,4 +1,4 @@
-namespace core;
+namespace audio_ogg_core;
 
 import std;
 
