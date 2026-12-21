@@ -11,7 +11,7 @@ struct OggPage {
     bos:           bool = false,
 }
 
-fn ogg_diagnostic(rc: i64) -> const u8[:] {
+inline fn ogg_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_oggs_signature"; }
     if rc == 2 { return "unsupported_ogg_version"; }
@@ -19,11 +19,11 @@ fn ogg_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn build_ogg_fixture(ver: i64, segs: i64, seg_len: i64, trunc: bool) -> u8[>..] {
+inline fn build_ogg_fixture(ver: i64, segs: i64, seg_len: i64, trunc: bool) -> u8[>..] {
     return audio_ogg_core::build_ogg_page(ver, segs, seg_len, trunc);
 }
 
-fn read_page(data: const u8[:]) -> OggPage {
+inline fn read_page(data: const u8[:]) -> OggPage {
     if data.len < 27 || data[0] != 79 || data[1] != 103 || data[2] != 103 || data[3] != 83 {
         return OggPage { ok: false, rc: 1, .. };
     }

@@ -2,7 +2,7 @@ namespace audio_ogg_core;
 
 import std;
 
-fn build_ogg_page(ver: i64, segs: i64, seg_len: i64, trunc: bool) -> u8[>..] {
+inline fn build_ogg_page(ver: i64, segs: i64, seg_len: i64, trunc: bool) -> u8[>..] {
     var out: u8[>..] = [];
     out.append("OggS");
     out.push(ver as u8);
